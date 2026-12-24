@@ -1,0 +1,6 @@
+@API_GoiDichVu_AuditLog_HostAddress = http://localhost:5062
+
+GET {{API_GoiDichVu_AuditLog_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

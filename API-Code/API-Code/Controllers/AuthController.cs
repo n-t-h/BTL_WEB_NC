@@ -200,6 +200,51 @@ namespace API_Code.Controllers
                 return StatusCode(500, new { message = "Lỗi khi xóa tài khoản", detail = ex.Message });
             }
         }
+
+
+        // Hàm tìm kiếm tài khoản
+        [HttpGet("search/{id}")]
+        public IActionResult SearchUser(int id)
+        {
+            try
+            {
+                using (SqlConnection con = new SqlConnection(_connectionString))
+                {
+                    con.Open();
+
+                    string query = "SELECT ma_nguoi_dung , ten_dang_nhap , mat_khau FROM nguoi_dung WHERE ma_nguoi_dung = @id";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        cmd.Parameters.AddWithValue("@id", id);
+
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (!reader.Read())
+                            {
+                                return NotFound(new { message = $"Không tìm thấy tài khoản có mã = {id}" });
+                            }
+                            // đọc dữ liệu trả về json
+                            var user = new
+                            {
+                                ma_nguoi_dung = reader["ma_nguoi_dung"],
+                                ten_dang_nhap = reader["ten_dang_nhap"]
+                            };
+                            return Ok(new
+                            {
+                                message = "Tìm thấy tài khoản",
+                               data = user
+                            });
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Lỗi khi tìm kiếm tài khoản", detail = ex.Message });
+            }
+        }
+
     }
 }
 
