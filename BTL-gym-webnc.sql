@@ -368,3 +368,16 @@ FROM sys.check_constraints
 WHERE parent_object_id = OBJECT_ID('lich_su_thay_doi_goi');
 
 select * from nguoi_dung;
+
+
+
+SELECT t.name AS bang, c.name AS cot, ty.name AS kieu, c.is_nullable
+FROM sys.tables t
+JOIN sys.columns c ON t.object_id = c.object_id
+JOIN sys.types ty ON c.user_type_id = ty.user_type_id
+WHERE t.name IN ('hoa_don', 'thanh_toan', 'lich_su_thay_doi_goi')
+ORDER BY t.name, c.column_id;
+
+SELECT OBJECT_NAME(parent_object_id) AS bang, name, definition
+FROM sys.check_constraints
+WHERE OBJECT_NAME(parent_object_id) IN ('hoa_don', 'thanh_toan', 'lich_su_thay_doi_goi');

@@ -1,10 +1,12 @@
 using API_Code.Features.BuoiTap;
 using API_Code.Features.CheckIn;
 using API_Code.Features.GoiDichVu;
+using API_Code.Features.HoaDon;
 using API_Code.Features.HoiVien;
 using API_Code.Features.HuanLuyenVien;
 using API_Code.Features.LichTapPt;
 using API_Code.Features.PhongTapThietBi;
+using API_Code.Features.ThanhToan;
 using API_Code.Features.TheTap;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,6 +22,8 @@ builder.Services.AddScoped<PhongTapThietBiService>();
 builder.Services.AddScoped<CheckInService>();
 builder.Services.AddScoped<LichTapPtService>();
 builder.Services.AddScoped<BuoiTapService>();
+builder.Services.AddScoped<HoaDonService>();
+builder.Services.AddScoped<ThanhToanService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
