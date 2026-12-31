@@ -321,3 +321,50 @@ INSERT INTO lich_su_checkin (ma_hoi_vien, gio_vao, gio_ra, phuong_thuc_quet, hop
 (1, '2026-12-08 16:50:00', '2026-12-08 18:15:00', 'MA_QR', 1, N'Hợp lệ - Còn 82 ngày'),
 (2, '2026-12-10 08:30:00', NULL, 'MA_QR', 1, N'Hợp lệ - Cảnh báo còn 4 ngày hết hạn');
 GO
+
+
+
+USE quan_ly_phong_gym;
+GO
+
+DECLARE @chkName NVARCHAR(128);
+DECLARE @sql NVARCHAR(MAX);
+
+-- Tìm đúng CHECK constraint cũ trên cột loai_thao_tac (bỏ qua constraint mới)
+SELECT TOP 1 @chkName = cc.name
+FROM sys.check_constraints cc
+INNER JOIN sys.columns c
+    ON cc.parent_object_id = c.object_id
+   AND cc.parent_column_id = c.column_id
+WHERE cc.parent_object_id = OBJECT_ID('lich_su_thay_doi_goi')
+  AND c.name = 'loai_thao_tac'
+  AND cc.name <> 'chk_audit_loai_thao_tac';
+
+IF @chkName IS NOT NULL
+BEGIN
+    SET @sql = N'ALTER TABLE lich_su_thay_doi_goi DROP CONSTRAINT ' + QUOTENAME(@chkName) + N';';
+    EXEC sp_executesql @sql;
+END
+GO
+
+-- Chỉ tạo lại constraint mới nếu bước trước chưa kịp tạo
+IF NOT EXISTS (
+    SELECT 1 FROM sys.check_constraints
+    WHERE name = 'chk_audit_loai_thao_tac'
+      AND parent_object_id = OBJECT_ID('lich_su_thay_doi_goi')
+)
+BEGIN
+    ALTER TABLE lich_su_thay_doi_goi
+    ADD CONSTRAINT chk_audit_loai_thao_tac
+    CHECK (loai_thao_tac IN (
+        'TAO_MOI', 'GIA_HAN', 'BAO_LUU', 'NANG_CAP', 'HUY_THE',
+        'TAO_GOI', 'SUA_GOI', 'NGUNG_GOI', 'KICH_HOAT_GOI'
+    ));
+END
+GO
+
+SELECT name, definition
+FROM sys.check_constraints
+WHERE parent_object_id = OBJECT_ID('lich_su_thay_doi_goi');
+
+select * from nguoi_dung;
