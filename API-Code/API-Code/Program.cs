@@ -1,20 +1,20 @@
+using API_Code.Features.GoiDichVu;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
-
-
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer(); // <--- THÊM DÒNG NÀY
-builder.Services.AddSwaggerGen();           // <--- THÊM DÒNG NÀY
+builder.Services.AddScoped<GoiDichVuService>();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();   // <--- THÊM DÒNG NÀY
-    app.UseSwaggerUI(); // <--- THÊM DÒNG NÀY
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();

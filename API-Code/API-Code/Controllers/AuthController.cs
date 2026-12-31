@@ -212,7 +212,7 @@ namespace API_Code.Controllers
                 {
                     con.Open();
 
-                    string query = "SELECT ma_nguoi_dung , ten_dang_nhap , mat_khau FROM nguoi_dung WHERE ma_nguoi_dung = @id";
+                    string query = "SELECT ma_nguoi_dung , ten_dang_nhap , mat_khau_ma_hoa FROM nguoi_dung WHERE ma_nguoi_dung = @id";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
